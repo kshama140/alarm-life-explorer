@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Monitoring frontend architecture
+
+- Keep all monitoring reads and mutations in `src/features/monitoring/api.ts`; the in-memory demo can be replaced by real OpenNMS and Prometheus calls.
+- Use one shared React Query monitoring snapshot and invalidate it after actions; every screen shows consistent device and alarm state.
+- Use five typed TanStack leaf routes and URL-selected detail panels; device and alarm links stay shareable and keyboard accessible.
+- Keep dashboard styling in the semantic-token CSS design system; flat layouts avoid generic component-library appearance.
+- Render the session-only mock workspace behind ClientOnly; server and browser mock instances cannot safely share live timestamps and mutable state.
+- Keep Recharts Line elements direct children of the chart, not wrapped in fragments; the chart must discover each data series to calculate axes and render curves.
